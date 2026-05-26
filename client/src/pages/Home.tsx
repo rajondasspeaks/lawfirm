@@ -1,31 +1,44 @@
-import { useAuth } from "@/_core/hooks/useAuth";
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { getLoginUrl } from "@/const";
-import { Streamdown } from 'streamdown';
+import Navigation from '@/components/Navigation';
+import Hero from '@/components/Hero';
+import Footer from '@/components/Footer';
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
-
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen" style={{ backgroundColor: '#0a0e27' }}>
+      <Navigation />
+      <Hero />
+      
+      {/* About Section */}
+      <section className="py-20" style={{ backgroundColor: '#1a1f3a' }}>
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div className="fade-in visible">
+              <h2 style={{ color: '#ffffff', fontFamily: "'Cormorant Garamond', serif", fontSize: '2.5rem', marginBottom: '1rem' }}>
+                About Our Firm
+              </h2>
+              <p style={{ color: '#e0e0e0', marginBottom: '1rem', lineHeight: '1.8' }}>
+                Blackstone & Hale Attorneys stands as a beacon of legal excellence in the American legal landscape. Since our founding, we have been committed to providing sophisticated, strategic, and powerful legal representation to individuals and corporations alike.
+              </p>
+              <p style={{ color: '#e0e0e0', marginBottom: '2rem', lineHeight: '1.8' }}>
+                Our firm combines traditional legal expertise with innovative problem-solving approaches. We understand that every case is unique, and we tailor our strategies to achieve the best possible outcomes for our clients.
+              </p>
+              <a href="/practice-areas" className="btn btn-primary">Explore Our Services</a>
+            </div>
+            <div
+              className="fade-in visible h-96 rounded-lg overflow-hidden border-2"
+              style={{
+                background: 'linear-gradient(135deg, rgba(45, 49, 66, 1) 0%, rgba(26, 31, 58, 1) 100%)',
+                backgroundImage: 'url(https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=500&fit=crop)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                borderColor: '#d4af37',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, consultations, InsertConsultation, blogPosts, testimonials, attorneys, practiceAreas, caseResults } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,121 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Consultation Functions
+export async function createConsultation(data: InsertConsultation) {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  const result = await db.insert(consultations).values(data);
+  return result;
+}
+
+export async function getConsultations() {
+  const db = await getDb();
+  if (!db) {
+    return [];
+  }
+
+  return await db.select().from(consultations).orderBy(desc(consultations.createdAt));
+}
+
+export async function getConsultationById(id: number) {
+  const db = await getDb();
+  if (!db) {
+    return undefined;
+  }
+
+  const result = await db.select().from(consultations).where(eq(consultations.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateConsultationStatus(id: number, status: 'new' | 'qualified' | 'contacted' | 'closed') {
+  const db = await getDb();
+  if (!db) {
+    throw new Error("Database not available");
+  }
+
+  return await db.update(consultations).set({ status }).where(eq(consultations.id, id));
+}
+
+// Blog Functions
+export async function getBlogPosts() {
+  const db = await getDb();
+  if (!db) {
+    return [];
+  }
+
+  return await db.select().from(blogPosts).orderBy(desc(blogPosts.publishedAt));
+}
+
+export async function getBlogPostBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) {
+    return undefined;
+  }
+
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Testimonial Functions
+export async function getTestimonials() {
+  const db = await getDb();
+  if (!db) {
+    return [];
+  }
+
+  return await db.select().from(testimonials).orderBy(desc(testimonials.createdAt));
+}
+
+// Attorney Functions
+export async function getAttorneys() {
+  const db = await getDb();
+  if (!db) {
+    return [];
+  }
+
+  return await db.select().from(attorneys);
+}
+
+export async function getAttorneyById(id: number) {
+  const db = await getDb();
+  if (!db) {
+    return undefined;
+  }
+
+  const result = await db.select().from(attorneys).where(eq(attorneys.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Practice Area Functions
+export async function getPracticeAreas() {
+  const db = await getDb();
+  if (!db) {
+    return [];
+  }
+
+  return await db.select().from(practiceAreas);
+}
+
+export async function getPracticeAreaBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) {
+    return undefined;
+  }
+
+  const result = await db.select().from(practiceAreas).where(eq(practiceAreas.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Case Result Functions
+export async function getCaseResults() {
+  const db = await getDb();
+  if (!db) {
+    return [];
+  }
+
+  return await db.select().from(caseResults);
+}
