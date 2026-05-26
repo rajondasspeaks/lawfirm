@@ -1,5 +1,6 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
+import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -8,6 +9,9 @@ export default function Home() {
       <Navigation />
       <Hero />
       
+      {/* Testimonials Section */}
+      <TestimonialsCarousel />
+
       {/* About Section */}
       <section className="py-20" style={{ backgroundColor: '#1a1f3a' }}>
         <div className="max-w-6xl mx-auto px-4">

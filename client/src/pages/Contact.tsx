@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { trpc } from '@/lib/trpc';
@@ -25,6 +25,28 @@ export default function Contact() {
     preferredContactMethod: 'email' as const,
     message: '',
   });
+
+  useEffect(() => {
+    // Check if there's lead data from chat widget
+    const leadDataStr = sessionStorage.getItem('leadData');
+    if (leadDataStr) {
+      try {
+        const leadData = JSON.parse(leadDataStr);
+        setFormData((prev) => ({
+          ...prev,
+          name: leadData.name || '',
+          email: leadData.email || '',
+          phone: leadData.phone || '',
+          caseType: leadData.caseType || '',
+          message: leadData.caseDescription || '',
+        }));
+        // Clear the session storage after using it
+        sessionStorage.removeItem('leadData');
+      } catch (error) {
+        console.error('Error parsing lead data:', error);
+      }
+    }
+  }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -65,6 +87,8 @@ export default function Contact() {
 
     setIsSubmitting(true);
     await createConsultation.mutateAsync(formData);
+    // Clear any remaining lead data
+    sessionStorage.removeItem('leadData');
   };
 
   return (

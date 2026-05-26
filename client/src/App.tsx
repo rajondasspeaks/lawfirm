@@ -5,9 +5,11 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import About from "./pages/About";
 import PracticeAreas from "./pages/PracticeAreas";
 import Attorneys from "./pages/Attorneys";
 import CaseResults from "./pages/CaseResults";
+import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import ChatWidget from "./components/ChatWidget";
 
@@ -16,9 +18,11 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/about"} component={About} />
       <Route path={"/practice-areas"} component={PracticeAreas} />
       <Route path={"/attorneys"} component={Attorneys} />
       <Route path={"/case-results"} component={CaseResults} />
+      <Route path={"/blog"} component={Blog} />
       <Route path={"/contact"} component={Contact} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

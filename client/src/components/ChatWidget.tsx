@@ -111,12 +111,13 @@ Does this look correct? (Yes/No)
       case 'summary':
         if (userInput.toLowerCase().includes('yes') || userInput.toLowerCase().includes('correct')) {
           setCurrentStep('qualified');
-          addMessage('bot', `Perfect! Thank you for providing this information. One of our attorneys will review your case and contact you within 24 hours. We look forward to helping you!`);
+          addMessage('bot', 'Perfect! Redirecting you to our consultation form to complete your request...');
           
-          // Auto-close after 3 seconds
+          // Store lead data and redirect after 2 seconds
           setTimeout(() => {
-            setIsOpen(false);
-          }, 3000);
+            sessionStorage.setItem('leadData', JSON.stringify(leadData));
+            window.location.href = '/contact';
+          }, 2000);
         } else {
           setCurrentStep('greeting');
           addMessage('bot', 'Let\'s start over. What\'s your name?');
